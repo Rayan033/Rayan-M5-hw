@@ -38,9 +38,16 @@ public class Main {
      * @return whether the string satisfies the password requirements
      */
     public static boolean checkForPassword(String str, int minLength) {
-        final boolean propertyOne = Pattern.matches("REPLACE WITH CORRECT REGEX", str);
-        // as needed, modify this code.
-        return propertyOne;
+        if (str == null) {
+            return false;
+        }
+        // Regex using positive lookaheads to ensure all requirements are met:
+        // (?=.*[a-z]) - at least one lowercase letter
+        // (?=.*[A-Z]) - at least one uppercase letter
+        // (?=.*[0-9]) - at least one digit
+        // .{minLength,} - minimum length requirement
+        final String regex = "(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{" + minLength + ",}";
+        return Pattern.matches(regex, str);
     }
 
     // Method 2 for checking if a string conforms to a regex: using Matcher.find
@@ -55,7 +62,13 @@ public class Main {
      * @return a list containing the email addresses in the string.
      */
     public static List<String> extractEmails(String str) {
-        final Pattern pattern = Pattern.compile("REPLACE WITH CORRECT REGEX");
+        if (str == null) {
+            return new ArrayList<>();
+        }
+        // Regex to match emails ending with @mail.utoronto.ca or @utoronto.ca
+        // [a-zA-Z0-9._-]+ - at least one valid email character before @ (letters, digits, dots, underscores, hyphens)
+        // @(mail\.)?utoronto\.ca - @ followed by optional "mail." then "utoronto.ca"
+        final Pattern pattern = Pattern.compile("[a-zA-Z0-9._-]+@(mail\\.)?utoronto\\.ca");
         final Matcher matcher = pattern.matcher(str);
         final List<String> result = new ArrayList<>();
         while (matcher.find()) {
@@ -76,6 +89,13 @@ public class Main {
      * @return whether str contains the same capital letter twice.
      */
     public static boolean checkForDoubles(String str) {
-        return str.matches("replace with correct regex");
+        if (str == null) {
+            return false;
+        }
+        // Regex using capturing group and backreference:
+        // .*([A-Z]) - match any characters, then capture a capital letter
+        // .*\1 - match any characters, then match the same captured capital letter
+        // .* - match any remaining characters
+        return str.matches(".*([A-Z]).*\\1.*");
     }
 }
